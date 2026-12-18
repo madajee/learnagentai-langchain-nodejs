@@ -5,17 +5,21 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "deno run --allow-env --allow-net --allow-read --allow-sys=homedir --env-file=.env agent.ts"
+    "start": "deno run --allow-env --allow-net --allow-read --allow-write --allow-ffi --allow-sys=homedir --env-file=.env agent_sql.ts"
   },
   "author": "",
   "license": "ISC",
   "description": "",
   "dependencies": {
     "@google/genai": "^3.9.0",
+    "@langchain/classic": "^1.0.67",
     "@langchain/core": "^1.5.6",
     "@langchain/google-genai": "^2.3.11",
+    "better-sqlite3": "^13.2.0",
     "dotenv": "^18.0.10",
     "langchain": "^1.6.12",
+    "sqlite3": "^6.0.1",
+    "typeorm": "^1.1.4",
     "zod": "^4.6.7"
   }
 }

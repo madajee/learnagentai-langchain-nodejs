@@ -34,7 +34,8 @@ const agent = createAgent({
 async function main() {
   try {
     const result = await agent.invoke({
-      messages: [{ role: "user", content: "What's the weather like in Raleigh?" }],
+      //messages: [{ role: "user", content: "What's the weather like in Raleigh?" }],
+      messages: [{ role: "user", content: "What's the capital of France?" }],
     });
 
     const lastMessage = result.messages[result.messages.length - 1];
