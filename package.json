@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "deno run --allow-env --allow-net --allow-read --allow-write --allow-ffi --allow-sys=homedir --env-file=.env agent_sql.ts"
+    "start": "deno run --allow-env --allow-net --allow-read --allow-write --allow-ffi --allow-sys=homedir --env-file=.env agent_messages.ts"
   },
   "author": "",
   "license": "ISC",
