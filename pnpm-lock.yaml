@@ -13,13 +13,16 @@ importers:
         version: 3.11.1
       '@langchain/classic':
         specifier: ^1.0.67
-        version: 1.0.67(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(google-auth-library@10.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(typeorm@1.1.4(better-sqlite3@13.2.0))(undici@6.29.2)(ws@8.23.3)
+        version: 1.0.67(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(@opentelemetry/api@1.9.1)(google-auth-library@10.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(typeorm@1.1.4(better-sqlite3@13.2.0))(undici@6.29.2)(ws@8.23.3)
       '@langchain/core':
         specifier: ^1.5.6
-        version: 1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
+        version: 1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
       '@langchain/google-genai':
         specifier: ^2.3.11
-        version: 2.3.11(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))
+        version: 2.3.11(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))
+      '@langchain/mcp-adapters':
+        specifier: ^2.0.3
+        version: 2.0.3(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(@langchain/langgraph@1.8.1(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(zod@4.6.7))
       better-sqlite3:
         specifier: ^13.2.0
         version: 13.2.0
@@ -28,7 +31,7 @@ importers:
         version: 18.0.10
       langchain:
         specifier: ^1.6.12
-        version: 1.6.12(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
+        version: 1.6.12(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
       sqlite3:
         specifier: ^6.0.1
         version: 6.0.1
@@ -112,6 +115,13 @@ packages:
       '@langchain/core': ^1.3.4
       zod: ^3.25.32 || ^4.2.0
 
+  '@langchain/mcp-adapters@2.0.3':
+    resolution: {integrity: sha512-DQ75p5pQIzscmxp18uDxMRZJ4d9kDJQ/uFpfd5xcMvdmrQn0xKnF//fOdu3FKCejAHNa/Qi3j2ZpMeJ+n8+EHA==}
+    engines: {node: '>=20.10.0'}
+    peerDependencies:
+      '@langchain/core': ^1.2.6
+      '@langchain/langgraph': ^1.4.18
+
   '@langchain/openai@1.9.0':
     resolution: {integrity: sha512-Xk48zEb9qIeZUWzeYKUM/AcmQE2/1ZIKI8yMob25efqn0HkBGvbQ2UL41ykn8qU49JUFSrcWZ0y5SwzKXREnYA==}
     engines: {node: '>=22'}
@@ -126,6 +136,18 @@ packages:
     engines: {node: '>=20'}
     peerDependencies:
       '@langchain/core': ^1.0.0
+
+  '@modelcontextprotocol/client@2.6.0':
+    resolution: {integrity: sha512-I7lOxh0EitQQ8NkzuA7uQ5iF2adnJerxi0TVoLm5ARl7SnlrzpxeO6oH5QjedITWgndGT/j1gJJeUDLbqPOY3A==}
+    engines: {node: '>=20'}
+
+  '@modelcontextprotocol/core@2.6.0':
+    resolution: {integrity: sha512-FQ6rdYfD52Nn+wQCUYi+QpHNvFfiBobEcWyUYsWCo4gbmwHoaDwaTTjRQccRW7d4MtfQgdG1JlNlkGh5OzR5bA==}
+    engines: {node: '>=20'}
+
+  '@opentelemetry/api@1.9.1':
+    resolution: {integrity: sha512-gLyJlPHPZYdAk1JENA9LeHejZe1Ti77/pTeFm/nMXmQH/HFZlcS/O2XJB+L8fkbrNSqhdtlvjBVjxwUYanNH5Q==}
+    engines: {node: '>=8.0.0'}
 
   '@protobufjs/aspromise@1.1.2':
     resolution: {integrity: sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==}
@@ -225,6 +247,10 @@ packages:
     resolution: {integrity: sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==}
     engines: {node: '>=20'}
 
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
+    engines: {node: '>= 8'}
+
   data-uri-to-buffer@4.0.1:
     resolution: {integrity: sha512-0R9ikRb668HB7QDxT1vkpuUBtqc53YyAwMwGeUFKRojY/NWKvdZ+9UYtRfGmhqNbRkTSVpMbmyhXipFFv2cb/A==}
     engines: {node: '>= 12'}
@@ -288,6 +314,14 @@ packages:
 
   eventemitter3@5.0.4:
     resolution: {integrity: sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==}
+
+  eventsource-parser@3.1.1:
+    resolution: {integrity: sha512-EKN1vKAMcZ8MlYMpaNuxN6R9yakzH6uajHcHVTqWJzvu5pWw9DyhbP35HH8MVBQ+dZjAfDxk+A8NiR9KWaXiyQ==}
+    engines: {node: '>=18.0.0'}
+
+  eventsource@3.0.7:
+    resolution: {integrity: sha512-CRT1WTyuQoD771GW56XEZFQ/ZoSfWid1alKGDYMmkt2yl8UXrVR4pspqWNEcqKvVIzg6PAltWjxcSSPrboA4iA==}
+    engines: {node: '>=18.0.0'}
 
   expand-template@2.0.3:
     resolution: {integrity: sha512-XYfuKMvj4O35f/pOXLObndIRvyQ+/+6AhODh+OKWj9S9498pHHn/IMszH+gt0fBCRWMNfk1ZSp5x3AifmnI2vg==}
@@ -374,9 +408,15 @@ packages:
     resolution: {integrity: sha512-PhBY86zaxNZUuWP6h13Vu5oFe0XY6/UlKzQnYFELzGVHygP3MxmvTfYSG7GN3aIab/iWudSMgjSnG9Dq+nHrgA==}
     engines: {node: '>=16'}
 
+  isexe@2.0.0:
+    resolution: {integrity: sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==}
+
   isexe@4.0.0:
     resolution: {integrity: sha512-FFUtZMpoZ8RqHS3XeXEmHWLA4thH+ZxCv2lOiPIn1Xc7CxrqhWzNSDzD+/chS/zbYezmiwWLdQC09JdQKmthOw==}
     engines: {node: '>=20'}
+
+  jose@6.3.1:
+    resolution: {integrity: sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg==}
 
   js-tiktoken@1.0.21:
     resolution: {integrity: sha512-biOj/6M5qdgx5TKjDnFT1ymSpM5tbd3ylwDtrQvFQSu0Z7bBYko2dF+W/aUkXUPuk6IVpRxk/3Q2sHOzGlS36g==}
@@ -549,9 +589,17 @@ packages:
     resolution: {integrity: sha512-prbX4Z3YszrFNgH+MW5Zoeq3baXrMtP/MQnFeET90UB/GtGcGDQ5Usg9OCy6ETjTTntOw1SL2z9fMPUppN3Guw==}
     engines: {node: '>=20'}
 
+  path-key@3.1.1:
+    resolution: {integrity: sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==}
+    engines: {node: '>=8'}
+
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
+
+  pkce-challenge@5.0.2:
+    resolution: {integrity: sha512-vCc54+qyIfKC5e2UN28AZKElwqjLINgiIV3RKI8pDu93TjaAJoB3QrgMzEBouy8yOKsXVXdAinO1QArJf9x5WA==}
+    engines: {node: '>=16.20.0'}
 
   prebuild-install@7.1.3:
     resolution: {integrity: sha512-8Mf2cbV7x1cXPUILADGI3wuhfqWvtiLA1iclTDbFRZkgRQS0NqsPZphna9V+HyTEadheuPmjaJMsbzKQFOzLug==}
@@ -592,6 +640,14 @@ packages:
     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
     hasBin: true
+
+  shebang-command@2.0.0:
+    resolution: {integrity: sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA==}
+    engines: {node: '>=8'}
+
+  shebang-regex@3.0.0:
+    resolution: {integrity: sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==}
+    engines: {node: '>=8'}
 
   simple-concat@1.0.1:
     resolution: {integrity: sha512-cSFtAPtRhljv69IK0hTVZQ+OfE9nePi/rtJmw5UjHeVyVroEqJXP1sFztKUy1qU+xvz3u/sfYJLa947b7nAN2Q==}
@@ -722,6 +778,11 @@ packages:
     resolution: {integrity: sha512-d2JWLCivmZYTSIoge9MsgFCZrt571BikcWGYkjC1khllbTeDlGqZ2D8vD8E/lJa8WGWbb7Plm8/XJYV7IJHZZw==}
     engines: {node: '>= 8'}
 
+  which@2.0.2:
+    resolution: {integrity: sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA==}
+    engines: {node: '>= 8'}
+    hasBin: true
+
   which@6.0.1:
     resolution: {integrity: sha512-oGLe46MIrCRqX7ytPUf66EAYvdeMIZYn3WaocqqKZAxrBpkqHfL/qvTyJ/bTk5+AqHCjXmrv3CEWgy368zhRUg==}
     engines: {node: ^20.17.0 || >=22.9.0}
@@ -794,11 +855,11 @@ snapshots:
     dependencies:
       minipass: 7.1.3
 
-  '@langchain/classic@1.0.67(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(google-auth-library@10.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(typeorm@1.1.4(better-sqlite3@13.2.0))(undici@6.29.2)(ws@8.23.3)':
+  '@langchain/classic@1.0.67(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(@opentelemetry/api@1.9.1)(google-auth-library@10.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(typeorm@1.1.4(better-sqlite3@13.2.0))(undici@6.29.2)(ws@8.23.3)':
     dependencies:
-      '@langchain/core': 1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
-      '@langchain/openai': 1.9.0(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)
-      '@langchain/textsplitters': 1.0.2(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))
+      '@langchain/core': 1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
+      '@langchain/openai': 1.9.0(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)
+      '@langchain/textsplitters': 1.0.2(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))
       handlebars: 4.7.10
       js-yaml: 5.6.0
       jsonpointer: 5.0.1
@@ -806,7 +867,7 @@ snapshots:
       yaml: 2.9.1
       zod: 4.6.7
     optionalDependencies:
-      langsmith: 0.15.0(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
+      langsmith: 0.15.0(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
       typeorm: 1.1.4(better-sqlite3@13.2.0)
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
@@ -821,12 +882,12 @@ snapshots:
       - undici
       - ws
 
-  '@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)':
+  '@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)':
     dependencies:
       '@cfworker/json-schema': 4.1.8
       '@standard-schema/spec': 1.1.0
       js-tiktoken: 1.0.21
-      langsmith: 0.15.0(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
+      langsmith: 0.15.0(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
       mustache: 4.2.0
       p-queue: 6.6.2
       zod: 4.6.7
@@ -838,28 +899,28 @@ snapshots:
       - openai
       - ws
 
-  '@langchain/google-genai@2.3.11(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))':
+  '@langchain/google-genai@2.3.11(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))':
     dependencies:
       '@google/generative-ai': 0.24.1
-      '@langchain/core': 1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
+      '@langchain/core': 1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
 
-  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))':
+  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))':
     dependencies:
-      '@langchain/core': 1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
+      '@langchain/core': 1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
 
-  '@langchain/langgraph-sdk@1.18.3(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))':
+  '@langchain/langgraph-sdk@1.18.3(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))':
     dependencies:
-      '@langchain/core': 1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
+      '@langchain/core': 1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
       '@langchain/protocol': 0.0.21
       '@types/json-schema': 7.0.15
       p-queue: 9.3.5
       p-retry: 7.1.1
 
-  '@langchain/langgraph@1.8.1(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(zod@4.6.7)':
+  '@langchain/langgraph@1.8.1(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(zod@4.6.7)':
     dependencies:
-      '@langchain/core': 1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
-      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))
-      '@langchain/langgraph-sdk': 1.18.3(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))
+      '@langchain/core': 1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))
+      '@langchain/langgraph-sdk': 1.18.3(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))
       '@langchain/protocol': 0.0.21
       '@standard-schema/spec': 1.1.0
       zod: 4.6.7
@@ -867,9 +928,17 @@ snapshots:
       - react
       - react-dom
 
-  '@langchain/openai@1.9.0(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)':
+  '@langchain/mcp-adapters@2.0.3(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(@langchain/langgraph@1.8.1(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(zod@4.6.7))':
     dependencies:
-      '@langchain/core': 1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
+      '@langchain/core': 1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
+      '@langchain/langgraph': 1.8.1(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(zod@4.6.7)
+      '@modelcontextprotocol/client': 2.6.0
+      '@modelcontextprotocol/core': 2.6.0
+      zod: 4.6.7
+
+  '@langchain/openai@1.9.0(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)':
+    dependencies:
+      '@langchain/core': 1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
       js-tiktoken: 1.0.21
       openai: 7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7)
       zod: 4.6.7
@@ -883,10 +952,27 @@ snapshots:
 
   '@langchain/protocol@0.0.21': {}
 
-  '@langchain/textsplitters@1.0.2(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))':
+  '@langchain/textsplitters@1.0.2(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))':
     dependencies:
-      '@langchain/core': 1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
+      '@langchain/core': 1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
       js-tiktoken: 1.0.21
+
+  '@modelcontextprotocol/client@2.6.0':
+    dependencies:
+      '@modelcontextprotocol/core': 2.6.0
+      '@opentelemetry/api': 1.9.1
+      cross-spawn: 7.1.2
+      eventsource: 3.0.7
+      eventsource-parser: 3.1.1
+      jose: 6.3.1
+      pkce-challenge: 5.0.2
+      zod: 4.6.7
+
+  '@modelcontextprotocol/core@2.6.0':
+    dependencies:
+      zod: 4.6.7
+
+  '@opentelemetry/api@1.9.1': {}
 
   '@protobufjs/aspromise@1.1.2': {}
 
@@ -968,6 +1054,12 @@ snapshots:
       strip-ansi: 7.2.0
       wrap-ansi: 9.0.2
 
+  cross-spawn@7.1.2:
+    dependencies:
+      path-key: 3.1.1
+      shebang-command: 2.0.0
+      which: 2.0.2
+
   data-uri-to-buffer@4.0.1: {}
 
   dayjs@1.11.23: {}
@@ -1006,6 +1098,12 @@ snapshots:
   eventemitter3@4.0.7: {}
 
   eventemitter3@5.0.4: {}
+
+  eventsource-parser@3.1.1: {}
+
+  eventsource@3.0.7:
+    dependencies:
+      eventsource-parser: 3.1.1
 
   expand-template@2.0.3: {}
 
@@ -1093,8 +1191,12 @@ snapshots:
 
   is-network-error@1.3.2: {}
 
+  isexe@2.0.0: {}
+
   isexe@4.0.0:
     optional: true
+
+  jose@6.3.1: {}
 
   js-tiktoken@1.0.21:
     dependencies:
@@ -1121,12 +1223,12 @@ snapshots:
       jwa: 2.0.1
       safe-buffer: 5.2.1
 
-  langchain@1.6.12(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3):
+  langchain@1.6.12(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3):
     dependencies:
-      '@langchain/core': 1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
-      '@langchain/langgraph': 1.8.1(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(zod@4.6.7)
-      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.6(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))
-      langsmith: 0.15.0(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
+      '@langchain/core': 1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
+      '@langchain/langgraph': 1.8.1(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))(zod@4.6.7)
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.6(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3))
+      langsmith: 0.15.0(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@modelcontextprotocol/sdk'
@@ -1138,10 +1240,11 @@ snapshots:
       - react-dom
       - ws
 
-  langsmith@0.15.0(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3):
+  langsmith@0.15.0(@opentelemetry/api@1.9.1)(openai@7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7))(ws@8.23.3):
     dependencies:
       p-queue: 6.6.2
     optionalDependencies:
+      '@opentelemetry/api': 1.9.1
       openai: 7.77.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.3)(zod@4.6.7)
       ws: 8.23.3
 
@@ -1240,7 +1343,11 @@ snapshots:
 
   p-timeout@7.0.2: {}
 
+  path-key@3.1.1: {}
+
   picomatch@4.0.7: {}
+
+  pkce-challenge@5.0.2: {}
 
   prebuild-install@7.1.3:
     dependencies:
@@ -1299,6 +1406,12 @@ snapshots:
   safe-buffer@5.2.1: {}
 
   semver@7.8.6: {}
+
+  shebang-command@2.0.0:
+    dependencies:
+      shebang-regex: 3.0.0
+
+  shebang-regex@3.0.0: {}
 
   simple-concat@1.0.1: {}
 
@@ -1405,6 +1518,10 @@ snapshots:
   util-deprecate@1.0.2: {}
 
   web-streams-polyfill@3.3.3: {}
+
+  which@2.0.2:
+    dependencies:
+      isexe: 2.0.0
 
   which@6.0.1:
     dependencies:
